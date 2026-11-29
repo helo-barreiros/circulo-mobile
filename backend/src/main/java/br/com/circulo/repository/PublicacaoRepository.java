@@ -1,4 +1,4 @@
-package br.com.circulo.Repository;
+package br.com.circulo.repository;
 
 import br.com.circulo.model.Publicacao;
 import org.springframework.data.jpa.repository.JpaRepository;

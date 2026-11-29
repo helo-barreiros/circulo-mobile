@@ -1,7 +1,7 @@
 package br.com.circulo.service;
 
 import br.com.circulo.model.Publicacao;
-import br.com.circulo.Repository.PublicacaoRepository;
+import br.com.circulo.repository.PublicacaoRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -31,6 +31,19 @@ public class PublicacaoService {
         }
         return repository.save(publicacao);
     }
+    public Publicacao atualizar(Long id, Publicacao dados) {
+        Publicacao publicacao = buscarPorId(id);
+
+        publicacao.setTitulo(dados.getTitulo());
+        publicacao.setAutora(dados.getAutora());
+        publicacao.setAnonima(dados.getAnonima());
+        publicacao.setCategoria(dados.getCategoria());
+        publicacao.setStatus(dados.getStatus());
+        publicacao.setConteudo(dados.getConteudo());
+        publicacao.setTags(dados.getTags());
+
+        return repository.save(publicacao);
+    }
 
     public void excluir(Long id) {
         Publicacao publicacao = buscarPorId(id);
@@ -40,4 +53,5 @@ public class PublicacaoService {
     public List<Publicacao> pesquisarPorTitulo(String titulo) {
         return repository.findByTituloContainingIgnoreCase(titulo);
     }
+
 }
