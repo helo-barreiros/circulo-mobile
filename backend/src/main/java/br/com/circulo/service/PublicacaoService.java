@@ -1,5 +1,6 @@
 package br.com.circulo.service;
 
+import br.com.circulo.exception.PublicacaoNaoEncontrada;
 import br.com.circulo.model.Publicacao;
 import br.com.circulo.repository.PublicacaoRepository;
 import org.springframework.stereotype.Service;
@@ -21,8 +22,7 @@ public class PublicacaoService {
     }
 
     public Publicacao buscarPorId(Long id) {
-        return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Publicação não encontrada."));
+        return repository.findById(id).orElseThrow(() -> new PublicacaoNaoEncontrada(id));
     }
 
     public Publicacao salvar(Publicacao publicacao) {

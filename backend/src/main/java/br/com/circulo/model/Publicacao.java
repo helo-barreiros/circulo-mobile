@@ -11,31 +11,31 @@ public class Publicacao {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
-    @Size(min = 5, max = 100)
+    @NotBlank(message = "O título é obrigatório.")
+    @Size(min = 5, max = 100, message = "O título deve possuir entre 5 e 100 caracteres.")
     private String titulo;
 
-    @Size(max = 80)
+    @Size(max = 80, message = "A autora deve possuir no máximo 80 caracteres.")
     private String autora;
 
-    @NotNull
+    @NotNull(message = "Selecione uma categoria.")
     @Enumerated(EnumType.STRING)
     private Categoria categoria;
 
-    @NotBlank
-    @Size(min = 20, max = 2000)
+    @NotBlank(message = "Selecione uma categoria.")
+    @Size(min = 20, max = 2000, message = "O conteúdo deve possuir entre 20 e 2000 caracteres.")
     @Column(length = 2000)
     private String conteudo;
 
     private LocalDateTime dataPublicacao;
 
-    private Boolean anonima;
+    private Boolean anonima = false;
 
-    @NotNull
+    @NotNull(message = 	"Selecione um status.")
     @Enumerated(EnumType.STRING)
     private StatusPublicacao status;
 
-    @Size(max = 150)
+    @Size(max = 150, message = 	"As tags devem possuir no máximo 150 caracteres.")
     private String tags;
 
 
