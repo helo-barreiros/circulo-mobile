@@ -17,16 +17,6 @@ import { publicacoesApi } from '../api/publicacoesApi';
 import { CATEGORIAS, STATUS } from '../constants/opcoes';
 import { cores } from '../theme';
 
-function traduzirErro(texto) {
-  if (/must not be (blank|null|empty)/i.test(texto)) {
-    return 'Campo obrigatório.';
-  }
-  if (/size must be/i.test(texto)) {
-    return 'Tamanho inválido para este campo.';
-  }
-  return texto || 'Valor inválido.';
-  }
-
 export default function FormularioScreen({ navigation, route }) {
   const original = route.params?.publicacao;
   const editando = Boolean(original);
@@ -124,7 +114,7 @@ export default function FormularioScreen({ navigation, route }) {
       if (e.erros) {
         const doServidor = {};
         Object.entries(e.erros).forEach(([campo, texto]) => {
-          doServidor[campo] = traduzirErro(texto);
+          doServidor[campo] = texto;
         });
         setErros(doServidor);
         setMensagem({ tipo: 'erro', texto: 'Corrija os campos destacados.' });

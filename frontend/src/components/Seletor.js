@@ -35,8 +35,8 @@ export default function Seletor({ opcoes, valor, onChange, comTodas = false, que
 }
 
 const estilos = StyleSheet.create({
-  rolagem: { flexGrow: 0 },
-  linha: { paddingVertical: 4 },
+  rolagem: { flexGrow: 0, flexShrink: 0 },
+  linha: { paddingVertical: 4, alignItems: 'center' },
   quebra: { flexDirection: 'row', flexWrap: 'wrap' },
   chip: {
     borderWidth: 1,
@@ -49,6 +49,6 @@ const estilos = StyleSheet.create({
     marginBottom: 6,
   },
   chipAtivo: { backgroundColor: cores.primaria, borderColor: cores.primaria },
-  chipTexto: { color: cores.texto, fontSize: 13 },
+  chipTexto: { color: cores.texto, fontSize: 13, lineHeight: 18 },
   chipTextoAtivo: { color: cores.branco, fontWeight: '600' },
 });
